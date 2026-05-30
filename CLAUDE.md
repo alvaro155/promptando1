@@ -22,6 +22,21 @@ file. The only external resource is the `Libre Baskerville` Google Font, loaded 
 - **Deploy**: pushing to the repo triggers a Netlify deploy. The deployed site is the raw
   static file(s) — no compilation occurs.
 
+## Skills
+
+- **`/image`** (`.claude/skills/image/SKILL.md`) — a director-of-photography image generator.
+  It infers camera/lens/light/mood from a short brief, asks only for aspect ratio and size,
+  writes the final prompt, and renders via the **Higgsfield CLI + Nano Banana 2**
+  (`nano_banana_2`). Render destination and helper live under `Human Images/`:
+  - `Human Images/scripts/render_image.py` — wraps `higgsfield generate create nano_banana_2`;
+    reads a prompt file, validates aspect ratio (`auto, 1:1, 3:2, 2:3, 4:3, 3:4, 4:5, 5:4,
+    9:16, 16:9, 21:9`) and resolution (`1k, 2k, 4k`), optionally uploads a reference image,
+    and saves output. Requires the `higgsfield` CLI installed and authenticated; the model
+    is locked — there is no fallback engine.
+  - `Human Images/output/{run_id}/` — per-run prompt (`prompt.txt`) and rendered images.
+
+  This skill is self-contained and unrelated to the landing page itself.
+
 ## Conventions
 
 - CSS lives in a single `<style>` block in the `<head>` and is driven by CSS custom properties
